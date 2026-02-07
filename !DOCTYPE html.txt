@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVAAI</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .box {
+      max-width: 500px;
+      margin: auto;
+      background: #111a2e;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.4);
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #4a7cff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #365fd6;
+    }
+
+    #antwort {
+      margin-top: 20px;
+      font-size: 18px;
+      background: #0c1426;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>NOVAAI 🤖</h1>
+    <p>Deine Schul-KI für Mathe, Deutsch und mehr.</p>
+
+    <input id="frage" placeholder="Stell eine Frage... z.B. Was ist ein Bruch?">
+    <br>
+    <button onclick="antwort()">Fragen</button>
+
+    <div id="antwort">Hier kommt die Antwort...</div>
+  </div>
+
+  <script>
+    function antwort() {
+      let f = document.getElementById("frage").value.toLowerCase();
+      let a = "Ich habe dazu leider noch keine Antwort. Frag etwas anderes 😊";
+
+      if (f.includes("bruch")) a = "Ein Bruch besteht aus Zähler und Nenner. Beispiel: 1/2.";
+      else if (f.includes("verb")) a = "Ein Verb ist ein Tun-Wort, z.B. laufen, essen, spielen.";
+      else if (f.includes("nomen")) a = "Ein Nomen ist ein Namenwort. Man schreibt es groß, z.B. Tisch, Hund.";
+      else if (f.includes("adjektiv")) a = "Ein Adjektiv beschreibt etwas: z.B. groß, klein, schnell.";
+      else if (f.includes("prozent")) a = "Prozent bedeutet 'von 100'. 50% bedeutet 50 von 100.";
+      else if (f.includes("pi")) a = "Pi ist ungefähr 3,14159. Man nutzt es bei Kreisen.";
+      else if (f.includes("dreisatz")) a = "Dreisatz hilft dir Aufgaben zu lösen, indem du in 3 Schritten rechnest.";
+      else if (f.includes("gleichung")) a = "Eine Gleichung ist wie ein Rätsel mit x. Beispiel: x + 2 = 5 → x = 3.";
+
+      document.getElementById("antwort").innerText = a;
+    }
+  </script>
+
+</body>
+</html>
