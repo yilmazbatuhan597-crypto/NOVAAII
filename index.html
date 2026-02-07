@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVAAI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      width: 90%;
+      max-width: 500px;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+    }
+
+    #chat {
+      height: 300px;
+      overflow-y: auto;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .user {
+      background: #38bdf8;
+      color: black;
+      text-align: right;
+    }
+
+    .bot {
+      background: #334155;
+      color: white;
+      text-align: left;
+    }
+
+    input {
+      width: 75%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      width: 20%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #38bdf8;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>NOVAAI 🤖</h1>
+    <div id="chat"></div>
+
+    <input id="input" placeholder="Schreib deine Frage..." />
+    <button onclick="send()">Senden</button>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+
+    function addMessage(text, type) {
+      const div = document.createElement("div");
+      div.className = "msg " + type;
+      div.innerText = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function send() {
+      const input = document.getElementById("input");
+      const text = input.value.trim();
+
+      if (text === "") return;
+
+      addMessage(text, "user");
+      input.value = "";
+
+      setTimeout(() => {
+        addMessage("Ich bin NOVAAI 😄 Ich helfe dir bei Schule, Mathe, Deutsch und mehr!", "bot");
+      }, 700);
+    }
+  </script>
+
+</body>
+</html>
